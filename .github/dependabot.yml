@@ -9,6 +9,12 @@ updates:
     directory: "/src/server/"
     schedule:
       interval: "weekly"
+    # Hold .NET platform packages on the current major until the solution moves to the next .NET version.
+    ignore:
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
@@ -43,6 +49,10 @@ updates:
       - "/src/client/hoard-ui/"
     schedule:
       interval: "weekly"
+    # Hold .NET SDK and runtime images on the current major until the solution moves to the next .NET version.
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
