@@ -29,6 +29,9 @@ updates:
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # The SignalR client is versioned with ASP.NET Core; keep it on the server's .NET major.
+      - dependency-name: "@microsoft/signalr"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
