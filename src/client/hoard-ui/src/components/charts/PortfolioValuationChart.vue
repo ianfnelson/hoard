@@ -62,6 +62,8 @@ const variantOptions = computed(() =>
   isLine.value
     ? {
         stroke: { curve: 'straight' as const, width: 2 },
+        // ApexCharts leaves a gap above the plot, which is a lot of a chart this short
+        grid: { padding: { top: -20 } },
         // ApexCharts fits the axis to the data with gridlines at round numbers, but only while min
         // and max are unset. forceNiceScale can leave just two gridlines on a chart this short.
         yaxis: { tickAmount: 4, labels: { formatter: formatPounds } },
