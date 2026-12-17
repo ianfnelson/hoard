@@ -33,17 +33,6 @@ const trendClass = computed(() => getTrendClass(props.trend))
 </script>
 
 <style scoped>
-.summary-card {
-  background-color: rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 4px;
-}
-
-.v-theme--dark .summary-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
 .summary-value {
   font-size: 1.25rem !important;
   line-height: 1.6;
