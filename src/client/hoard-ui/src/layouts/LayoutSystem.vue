@@ -10,6 +10,7 @@ import SystemTabs from '@/components/navigation/SystemTabs.vue'
       </v-col>
     </v-row>
 
-    <router-view />
+    <!-- Pages bring their own v-container, so drop its side padding to avoid doubling this one's -->
+    <router-view class="px-0" />
   </v-container>
 </template>
