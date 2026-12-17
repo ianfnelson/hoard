@@ -29,6 +29,7 @@ watch(
       </v-col>
     </v-row>
 
-    <router-view :key="portfolioId" />
+    <!-- Pages bring their own v-container, so drop its side padding to avoid doubling this one's -->
+    <router-view :key="portfolioId" class="px-0" />
   </v-container>
 </template>
