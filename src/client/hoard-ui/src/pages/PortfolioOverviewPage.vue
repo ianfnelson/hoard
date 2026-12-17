@@ -4,8 +4,11 @@ import { computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolioStore'
 import { usePageTitle } from '@/composables/usePageTitle'
 import SummaryCard from '@/components/SummaryCard.vue'
+import PortfolioValueCharts from '@/components/portfolios/PortfolioValueCharts.vue'
 import ApiErrorAlert from '@/components/ApiErrorAlert.vue'
 import { formatCurrency, formatPercentage, getTrendClass } from '@/utils/formatters'
+
+const props = defineProps<{ id: string }>()
 
 const store = usePortfolioStore()
 
@@ -97,6 +100,8 @@ const rows = computed(() =>
       </v-col>
     </v-row>
 
+    <PortfolioValueCharts :portfolio-id="Number(props.id)" />
+
     <!-- Positions table -->
     <v-row dense>
       <v-col>
@@ -112,8 +117,8 @@ const rows = computed(() =>
           <template #item.instrumentTicker="{ item }">
             <span style="white-space: nowrap">
               <router-link :to="{ name: 'instrument-detail', params: { id: item.instrumentId } }">
-                {{ item.instrumentTicker }}</router-link
-              ><template v-if="isToday(item.latestNewsPublishedUtc)"
+                {{ item.instrumentTicker }}</router-link><template
+                v-if="isToday(item.latestNewsPublishedUtc)"
                 >&nbsp;<router-link
                   :to="{ name: 'news', query: { instrumentId: item.instrumentId } }"
                   ><v-icon size="small" class="doc-link-icon" style="position: relative; top: -2px"

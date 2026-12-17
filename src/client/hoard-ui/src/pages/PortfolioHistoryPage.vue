@@ -3,7 +3,9 @@ import { computed, ref, onMounted, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/portfolioStore'
 import { usePageTitle } from '@/composables/usePageTitle'
+import { usePortfolioValuationSeries } from '@/composables/usePortfolioValuationSeries'
 import ApiErrorAlert from '@/components/ApiErrorAlert.vue'
+import { toIsoDate } from '@/utils/dates'
 import type { DisaggregateBy } from '@/api/portfoliosApi'
 
 const PortfolioValuationChart = defineAsyncComponent(
@@ -34,28 +36,21 @@ const fromDate = ref<string>('')
 const toDate = ref<string>('')
 const disaggregateBy = ref<DisaggregateBy>('none')
 
-// Controls when the chart remounts to fetch fresh data
-const loadKey = ref(0)
-
-function getCurrentDate(): string {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
+const { series, isLoading, error, fetchSeries } = usePortfolioValuationSeries()
 
 function getDefaultFromDate(): string {
   const now = new Date()
   now.setFullYear(now.getFullYear() - 1)
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
+  return toIsoDate(now)
 }
 
 function loadData() {
-  loadKey.value++
+  fetchSeries(
+    parseInt(props.id),
+    fromDate.value || undefined,
+    toDate.value || undefined,
+    disaggregateBy.value
+  )
 
   const query: Record<string, string> = {}
   if (fromDate.value) query.from = fromDate.value
@@ -69,7 +64,7 @@ function loadData() {
 // Initialize from querystring or defaults, then load
 onMounted(() => {
   fromDate.value = (route.query.from as string) || getDefaultFromDate()
-  toDate.value = (route.query.to as string) || getCurrentDate()
+  toDate.value = (route.query.to as string) || toIsoDate(new Date())
   disaggregateBy.value = (route.query.disaggregateBy as DisaggregateBy) || 'none'
 
   loadData()
@@ -126,14 +121,7 @@ onMounted(() => {
 
     <v-row dense>
       <v-col>
-        <PortfolioValuationChart
-          v-if="loadKey > 0"
-          :key="loadKey"
-          :portfolio-id="parseInt(props.id)"
-          :from="fromDate || undefined"
-          :to="toDate || undefined"
-          :disaggregate-by="disaggregateBy"
-        />
+        <PortfolioValuationChart :series="series" :is-loading="isLoading" :error="error" />
       </v-col>
     </v-row>
   </v-container>
