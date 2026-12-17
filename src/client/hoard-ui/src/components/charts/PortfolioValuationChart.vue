@@ -15,8 +15,6 @@ const props = withDefaults(
   { variant: 'stacked', height: 550 }
 )
 
-const Y_AXIS_PADDING = 0.05
-
 const theme = useTheme()
 const isDark = computed(() => theme.global.current.value.dark)
 
@@ -50,20 +48,13 @@ const chartColors = computed(() =>
   sortedSeries.value.map((s) => s.color).filter((c): c is string => Boolean(c))
 )
 
-const fittedRange = computed(() => {
-  const values = plottedSeries.value.flatMap((s) => s.data.map((p) => p.y))
-  const lowest = Math.min(...values)
-  const highest = Math.max(...values)
-  // A flat series has no spread to pad, so pad relative to its value
-  const padding = (highest - lowest || Math.abs(highest)) * Y_AXIS_PADDING
-  return { min: lowest - padding, max: highest + padding }
-})
-
-function formatWholePounds(value: number): string {
+function formatPounds(value: number): string {
   return value.toLocaleString('en-GB', {
     style: 'currency',
     currency: 'GBP',
-    maximumFractionDigits: 0,
+    // Gridlines are less than a pound apart when the value has barely moved
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
   })
 }
 
@@ -71,11 +62,9 @@ const variantOptions = computed(() =>
   isLine.value
     ? {
         stroke: { curve: 'straight' as const, width: 2 },
-        yaxis: {
-          ...fittedRange.value,
-          tickAmount: 4,
-          labels: { formatter: formatWholePounds },
-        },
+        // ApexCharts fits the axis to the data with gridlines at round numbers, but only while min
+        // and max are unset. forceNiceScale can leave just two gridlines on a chart this short.
+        yaxis: { tickAmount: 4, labels: { formatter: formatPounds } },
       }
     : {
         stroke: { curve: 'straight' as const },

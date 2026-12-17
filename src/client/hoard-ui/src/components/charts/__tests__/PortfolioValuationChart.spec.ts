@@ -88,26 +88,33 @@ describe('PortfolioValuationChart', () => {
       expect(chart().props('options')).not.toHaveProperty('fill')
     })
 
-    it('should fit the y axis to the lowest and highest values with padding', () => {
+    it('should leave the chart to fit the y axis with round gridlines', () => {
       const { chart } = mountChart({ variant: 'line', series: total(1000, 1200, 1100) })
 
-      expect(chart().props('options').yaxis).toMatchObject({ min: 990, max: 1210 })
+      const { yaxis } = chart().props('options')
+      expect(yaxis.tickAmount).toBe(4)
+      // Setting either of these stops ApexCharts from choosing round numbers
+      expect(yaxis).not.toHaveProperty('min')
+      expect(yaxis).not.toHaveProperty('max')
     })
 
-    it('should ignore gap-filling zeros in both the line and the y axis', () => {
+    it.each([
+      [450000, '£450,000'],
+      [1563.5, '£1,563.50'],
+      [449115.6912, '£449,115.69'],
+    ])('should label %d as %s', (value, label) => {
+      const { chart } = mountChart({ variant: 'line' })
+
+      expect(chart().props('options').yaxis.labels.formatter(value)).toBe(label)
+    })
+
+    it('should leave out gap-filling zeros, so that neither line nor y axis drops to zero', () => {
       const { chart } = mountChart({ variant: 'line', series: total(1000, 0, 0, 1200) })
 
       expect(chart().props('series')[0].data).toEqual([
         { x: 0, y: 1000 },
         { x: 3 * DAY, y: 1200 },
       ])
-      expect(chart().props('options').yaxis).toMatchObject({ min: 990, max: 1210 })
-    })
-
-    it('should still give a flat series some height on the y axis', () => {
-      const { chart } = mountChart({ variant: 'line', series: total(1000, 1000) })
-
-      expect(chart().props('options').yaxis).toMatchObject({ min: 950, max: 1050 })
     })
 
     it.each([

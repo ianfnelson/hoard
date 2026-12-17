@@ -97,14 +97,6 @@ describe('PortfolioValueCharts', () => {
     expect(oneYear!.props('series')[0].data).toEqual(yearOfData.series[0]!.data)
   })
 
-  it('should fit each y axis to its own period', async () => {
-    const { charts } = await mountCharts()
-
-    const [thirtyDays, oneYear] = charts()
-    expect(thirtyDays!.props('options').yaxis).toMatchObject({ min: 990, max: 1210 })
-    expect(oneYear!.props('options').yaxis).toMatchObject({ min: 780, max: 1220 })
-  })
-
   it('should reload when the tiles refresh, keeping the lines visible meanwhile', async () => {
     const { wrapper, charts } = await mountCharts()
 
