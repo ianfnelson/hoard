@@ -66,6 +66,7 @@ jobs:
           context: src/server
           file: src/server/Hoard.Api/Dockerfile
           push: true
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-api:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-api:${{ github.sha }}
@@ -80,6 +81,7 @@ jobs:
           context: src/server
           file: src/server/Hoard.Bus/Dockerfile
           push: true
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-bus:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-bus:${{ github.sha }}
@@ -94,6 +96,7 @@ jobs:
           context: src/server
           file: src/server/Hoard.Scheduler/Dockerfile
           push: true
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-scheduler:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}-scheduler:${{ github.sha }}
