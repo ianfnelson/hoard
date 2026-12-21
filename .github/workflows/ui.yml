@@ -68,5 +68,7 @@ jobs:
         with:
           context: src/client/hoard-ui
           push: true
+          provenance: false
           tags: |
             ghcr.io/ianfnelson/hoard-ui:latest
+            ghcr.io/ianfnelson/hoard-ui:${{ github.sha }}

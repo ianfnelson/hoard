@@ -1,0 +1,30 @@
+name: Prune GHCR images
+
+on:
+  schedule:
+    - cron: '30 3 * * 6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the versions that would be deleted, without deleting them
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Prune old image versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          KEEP: '10'
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: bash .github/scripts/prune-ghcr.sh hoard-api hoard-bus hoard-scheduler hoard-ui
