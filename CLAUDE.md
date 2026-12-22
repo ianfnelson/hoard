@@ -183,6 +183,9 @@ Additional settings:
 - `BlobStorage:ContainerName` - Blob container name (default: "documents")
 - `Pushover:Token` - Pushover API token
 - `Pushover:User` - Pushover user key
+- `Rebalancing:MinimumTradeValue` - Smallest suggested trade, in portfolio base currency (default: 1000)
+- `Rebalancing:SellBandMaxPercentagePoints` - Upper limit on the sell band, in percentage points (default: 2.5)
+- `Rebalancing:SellBandRelativePercentage` - Sell band as a percentage of the subclass target (default: 20)
 
 ## Deployment
 
