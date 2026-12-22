@@ -3,6 +3,7 @@ using Hoard.Core.Application.Portfolios;
 using Hoard.Core.Domain.Entities;
 using Hoard.Test.Shared;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
 using Moq;
 
@@ -19,7 +20,7 @@ public class GetPortfolioExposureHandlerTests
     public GetPortfolioExposureHandlerTests()
     {
         _mockLogger = new Mock<ILogger<GetPortfolioExposureHandler>>();
-        _rebalanceService = new RebalanceService();
+        _rebalanceService = new RebalanceService(Options.Create(new RebalanceOptions()));
 
         var ukNoon = new DateTime(Today.Year, Today.Month, Today.Day, 12, 0, 0, DateTimeKind.Unspecified);
         var utc = TimeZoneInfo.ConvertTimeToUtc(ukNoon, DateOnlyHelper.UkTimeZone);

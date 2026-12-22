@@ -84,6 +84,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<IAlertService, AlertService>();
+        services.AddOptions<RebalanceOptions>().BindConfiguration(RebalanceOptions.SectionName);
         services.AddScoped<IRebalanceService, RebalanceService>();
         services.AddScoped<IRunLogService, RunLogService>();
 
