@@ -84,7 +84,7 @@ tools/              Ad-hoc scripts and Postman collections
 - SQL Server
 - RabbitMQ
 - Azurite, or an Azure Storage account
-- A GitHub personal access token with `read:packages`. The news scraper, [Clarion](https://github.com/ianfnelson/clarion), is restored from GitHub Packages, which requires authentication.
+- A GitHub personal access token with `read:packages` and access to Clarion, the news scraper. Clarion is a private package, so the server can't currently be restored or built without that access.
 - A Pushover app token and user key. These must be set for the services to start; placeholder values work if you don't need notifications.
 
 ### Configure
