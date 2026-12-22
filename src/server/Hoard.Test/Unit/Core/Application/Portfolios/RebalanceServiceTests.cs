@@ -38,7 +38,7 @@ public class RebalanceServiceTests
         var subclasses = new List<AssetSubclassExposureDto>
         {
             CreateSubclass(AssetSubclass.Cash, "Cash", 0m, value: 5000m),
-            CreateSubclass(1, "Stocks", 2000m)
+            CreateSubclass(1, "Stocks", 2000m, assetClassId: 10)
         };
 
         var result = _service.DeriveRebalanceActions(100000m, subclasses);
@@ -84,7 +84,7 @@ public class RebalanceServiceTests
 
         var addAction = Assert.Single(result);
         Assert.Equal("Add", addAction.RebalanceAction);
-        Assert.Equal(20, addAction.AssetSubclassId);
+        Assert.Equal(2, addAction.AssetSubclassId);
         Assert.Equal("Bonds", addAction.AssetSubclassName);
         Assert.Equal(2000m, addAction.Amount);
     }

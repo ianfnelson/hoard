@@ -57,7 +57,7 @@ public class RebalanceService : IRebalanceService
             actions.Add(new RebalanceActionDto
             {
                 AssetSubclassName = subclassToAdd.Name,
-                AssetSubclassId = subclassToAdd.AssetClassId,
+                AssetSubclassId = subclassToAdd.Id,
                 Colour = subclassToAdd.Colour,
                 RebalanceAction = "Add",
                 Amount = amount
